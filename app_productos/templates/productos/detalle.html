@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} - Detalle{% endblock %}
+
+{% block extra_css %}
+<style>
+    .product-detail-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .detail-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        margin-bottom: 1.5rem;
+        border: none;
+    }
+
+    .info-item {
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin-bottom: 0.75rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .price-display {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4 fade-in">
+    <!-- Header -->
+    <div class="product-detail-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-box-seam"></i> {{ producto.nombre }}
+                </h1>
+                <p class="mb-0" style="opacity: 0.9; font-size: 1.1rem;">
+                    {{ producto.descripcion }}
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <div class="price-display">
+                    ${{ producto.precio }}
+                </div>
+                <span class="badge mt-2" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); font-size: 1rem;">
+                    {{ producto.categoria.nombre }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex gap-2 mb-4">
+        <a href="{% url 'productos:lista_productos' %}" class="btn btn-secondary btn-lg">
+            <i class="bi bi-arrow-left-circle"></i> Volver
+        </a>
+        <a href="{% url 'productos:editar_producto' producto.id %}" class="btn btn-warning btn-lg">
+            <i class="bi bi-pencil-square"></i> Editar
+        </a>
+        <a href="{% url 'productos:eliminar_producto' producto.id %}" class="btn btn-danger btn-lg">
+            <i class="bi bi-trash3"></i> Eliminar
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Información Principal -->
+            <div class="detail-card">
+                <h3 class="fw-bold mb-4">
+                    <i class="bi bi-info-circle"></i> Información General
+                </h3>
+                
+                <div class="info-item">
+                    <span><i class="bi bi-hash"></i> <strong>ID del Producto</strong></span>
+                    <span class="badge bg-primary">#{{ producto.id }}</span>
+                </div>
+                <div class="info-item">
+                    <span><i class="bi bi-calendar-event"></i> <strong>Creado el</strong></span>
+                    <span>{{ producto.fecha_creacion|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div class="info-item">
+                    <span><i class="bi bi-calendar-check"></i> <strong>Actualizado el</strong></span>
+                    <span>{{ producto.fecha_actualizacion|date:"d/m/Y H:i" }}</span>
+                </div>
+            </div>
+
+            <!-- Etiquetas -->
+            <div class="detail-card">
+                <h3 class="fw-bold mb-4">
+                    <i class="bi bi-tags"></i> Etiquetas
+                </h3>
+                {% if producto.etiquetas.all %}
+                <div>
+                    {% for etiqueta in producto.etiquetas.all %}
+                    <span class="badge me-2 mb-2" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); font-size: 1rem; padding: 0.5rem 1rem;">
+                        <i class="bi bi-tag-fill"></i> {{ etiqueta.nombre }}
+                    </span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4" style="background: #f8f9fa; border-radius: 10px;">
+                    <i class="bi bi-tag" style="font-size: 3rem; opacity: 0.3;"></i>
+                    <p class="text-muted mt-3 mb-0">Sin etiquetas asignadas</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Detalles Técnicos -->
+            <div class="detail-card">
+                <h3 class="fw-bold mb-4">
+                    <i class="bi bi-sliders"></i> Especificaciones
+                </h3>
+                {% if detalle %}
+                <div class="info-item">
+                    <span><i class="bi bi-rulers"></i> <strong>Peso</strong></span>
+                    <span>{{ detalle.peso|default:"N/A" }} kg</span>
+                </div>
+                <div class="info-item">
+                    <span><i class="bi bi-arrows-expand"></i> <strong>Largo</strong></span>
+                    <span>{{ detalle.largo|default:"N/A" }} cm</span>
+                </div>
+                <div class="info-item">
+                    <span><i class="bi bi-arrows-expand"></i> <strong>Ancho</strong></span>
+                    <span>{{ detalle.ancho|default:"N/A" }} cm</span>
+                </div>
+                <div class="info-item">
+                    <span><i class="bi bi-arrows-vertical"></i> <strong>Alto</strong></span>
+                    <span>{{ detalle.alto|default:"N/A" }} cm</span>
+                </div>
+                <div class="info-item">
+                    <span><i class="bi bi-bricks"></i> <strong>Material</strong></span>
+                    <span>{{ detalle.material|default:"N/A" }}</span>
+                </div>
+                <div class="info-item">
+                    <span><i class="bi bi-palette"></i> <strong>Color</strong></span>
+                    <span>{{ detalle.color|default:"N/A" }}</span>
+                </div>
+                {% else %}
+                <div class="text-center py-4" style="background: #f8f9fa; border-radius: 10px;">
+                    <i class="bi bi-inbox" style="font-size: 3rem; opacity: 0.3;"></i>
+                    <p class="text-muted mt-3 mb-3">No hay detalles técnicos</p>
+                    <a href="{% url 'productos:editar_producto' producto.id %}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-plus-circle"></i> Agregar Detalles
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

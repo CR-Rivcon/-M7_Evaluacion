@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="bi bi-pencil"></i> {{ titulo }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        <h5 class="mb-3">Información del Producto</h5>
+                        
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label for="{{ producto_form.nombre.id_for_label }}" class="form-label">
+                                {{ producto_form.nombre.label }}
+                            </label>
+                            {{ producto_form.nombre }}
+                            {% if producto_form.nombre.errors %}
+                            <div class="text-danger">{{ producto_form.nombre.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Descripción -->
+                        <div class="mb-3">
+                            <label for="{{ producto_form.descripcion.id_for_label }}" class="form-label">
+                                {{ producto_form.descripcion.label }}
+                            </label>
+                            {{ producto_form.descripcion }}
+                            {% if producto_form.descripcion.errors %}
+                            <div class="text-danger">{{ producto_form.descripcion.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Precio y Categoría -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ producto_form.precio.id_for_label }}" class="form-label">
+                                    {{ producto_form.precio.label }}
+                                </label>
+                                {{ producto_form.precio }}
+                                {% if producto_form.precio.errors %}
+                                <div class="text-danger">{{ producto_form.precio.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ producto_form.categoria.id_for_label }}" class="form-label">
+                                    {{ producto_form.categoria.label }}
+                                </label>
+                                {{ producto_form.categoria }}
+                                {% if producto_form.categoria.errors %}
+                                <div class="text-danger">{{ producto_form.categoria.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Etiquetas -->
+                        <div class="mb-4">
+                            <label class="form-label">{{ producto_form.etiquetas.label }}</label>
+                            <div class="border rounded p-3 bg-light">
+                                {% for checkbox in producto_form.etiquetas %}
+                                <div class="form-check">
+                                    {{ checkbox.tag }}
+                                    <label class="form-check-label" for="{{ checkbox.id_for_label }}">
+                                        {{ checkbox.choice_label }}
+                                    </label>
+                                </div>
+                                {% empty %}
+                                <p class="text-muted mb-0">No hay etiquetas disponibles. 
+                                    <a href="{% url 'productos:crear_etiqueta' %}">Crear una</a>
+                                </p>
+                                {% endfor %}
+                            </div>
+                            {% if producto_form.etiquetas.errors %}
+                            <div class="text-danger">{{ producto_form.etiquetas.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <hr>
+
+                        <h5 class="mb-3">Detalles del Producto (Opcional)</h5>
+
+                        <!-- Dimensiones -->
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ detalle_form.peso.id_for_label }}" class="form-label">
+                                    {{ detalle_form.peso.label }}
+                                </label>
+                                {{ detalle_form.peso }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ detalle_form.largo.id_for_label }}" class="form-label">
+                                    {{ detalle_form.largo.label }}
+                                </label>
+                                {{ detalle_form.largo }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ detalle_form.ancho.id_for_label }}" class="form-label">
+                                    {{ detalle_form.ancho.label }}
+                                </label>
+                                {{ detalle_form.ancho }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ detalle_form.alto.id_for_label }}" class="form-label">
+                                    {{ detalle_form.alto.label }}
+                                </label>
+                                {{ detalle_form.alto }}
+                            </div>
+                        </div>
+
+                        <!-- Material y Color -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ detalle_form.material.id_for_label }}" class="form-label">
+                                    {{ detalle_form.material.label }}
+                                </label>
+                                {{ detalle_form.material }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ detalle_form.color.id_for_label }}" class="form-label">
+                                    {{ detalle_form.color.label }}
+                                </label>
+                                {{ detalle_form.color }}
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'productos:detalle_producto' producto.id %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-warning text-dark">
+                                <i class="bi bi-save"></i> {{ boton }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

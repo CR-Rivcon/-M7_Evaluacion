@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Categoría{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Confirmar Eliminación
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <h5>¿Está seguro que desea eliminar esta categoría?</h5>
+                        <p class="mb-0">Esta acción no se puede deshacer.</p>
+                    </div>
+
+                    {% if productos_count > 0 %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Advertencia:</strong> Esta categoría tiene <strong>{{ productos_count }}</strong> 
+                        producto{{ productos_count|pluralize }} asociado{{ productos_count|pluralize }}.
+                        Al eliminar esta categoría, también se eliminarán todos los productos asociados.
+                    </div>
+                    {% endif %}
+
+                    <h5>Información de la Categoría:</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th width="30%">ID:</th>
+                            <td>{{ categoria.id }}</td>
+                        </tr>
+                        <tr>
+                            <th>Nombre:</th>
+                            <td><strong>{{ categoria.nombre }}</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td>{{ categoria.descripcion|default:"Sin descripción" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Productos:</th>
+                            <td>{{ productos_count }}</td>
+                        </tr>
+                    </table>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'productos:lista_categorias' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Sí, eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Sistema de Gestión{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        padding: 4rem 2rem;
+        color: white;
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 3rem;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        height: 100%;
+        border: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card.primary::before {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .stat-card.success::before {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .stat-card.info::before {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .stat-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .stat-icon.success {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        color: white;
+    }
+
+    .stat-icon.info {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-label {
+        color: #718096;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        letter-spacing: 1px;
+    }
+
+    .action-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        height: 100%;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .action-card:hover {
+        border-color: #667eea;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+    }
+
+    .action-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-badge i {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 fade-in">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content text-center">
+            <h1 class="display-3 fw-bold mb-4">
+                Sistema de Gestión Premium
+            </h1>
+            <p class="lead fs-4 mb-4" style="opacity: 0.95;">
+                Gestiona productos, categorías y etiquetas con estilo y eficiencia
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <span class="feature-badge" style="background: rgba(255,255,255,0.2); color: white;">
+                    <i class="bi bi-shield-check"></i> Seguro
+                </span>
+                <span class="feature-badge" style="background: rgba(255,255,255,0.2); color: white;">
+                    <i class="bi bi-lightning-charge"></i> Rápido
+                </span>
+                <span class="feature-badge" style="background: rgba(255,255,255,0.2); color: white;">
+                    <i class="bi bi-stars"></i> Profesional
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stat-card primary">
+                <div class="stat-icon primary">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <h2 class="stat-number">{{ total_productos }}</h2>
+                <p class="stat-label mb-3">Productos Totales</p>
+                <a href="{% url 'productos:lista_productos' %}" class="btn btn-primary w-100">
+                    <i class="bi bi-arrow-right-circle"></i> Ver Productos
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card success">
+                <div class="stat-icon success">
+                    <i class="bi bi-tags"></i>
+                </div>
+                <h2 class="stat-number" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">{{ total_categorias }}</h2>
+                <p class="stat-label mb-3">Categorías Activas</p>
+                <a href="{% url 'productos:lista_categorias' %}" class="btn btn-success w-100">
+                    <i class="bi bi-arrow-right-circle"></i> Ver Categorías
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card info">
+                <div class="stat-icon info">
+                    <i class="bi bi-tag"></i>
+                </div>
+                <h2 class="stat-number" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">{{ total_etiquetas }}</h2>
+                <p class="stat-label mb-3">Etiquetas Disponibles</p>
+                <a href="{% url 'productos:lista_etiquetas' %}" class="btn btn-info w-100">
+                    <i class="bi bi-arrow-right-circle"></i> Ver Etiquetas
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acciones Rápidas -->
+    <div class="row mb-5">
+        <div class="col-12 mb-4">
+            <h2 class="section-title">
+                <i class="bi bi-lightning-charge-fill"></i> Acciones Rápidas
+            </h2>
+            <p class="text-muted">Crea nuevo contenido en segundos</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="action-card">
+                <div class="action-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <i class="bi bi-plus-lg"></i>
+                </div>
+                <h5 class="fw-bold mb-3">Crear Producto</h5>
+                <p class="text-muted mb-4">Agrega un nuevo producto al catálogo con todos sus detalles y especificaciones.</p>
+                <a href="{% url 'productos:crear_producto' %}" class="btn btn-primary w-100">
+                    <i class="bi bi-plus-circle"></i> Nuevo Producto
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="action-card">
+                <div class="action-icon" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white;">
+                    <i class="bi bi-plus-lg"></i>
+                </div>
+                <h5 class="fw-bold mb-3">Nueva Categoría</h5>
+                <p class="text-muted mb-4">Crea una nueva categoría para organizar y clasificar tus productos de forma eficiente.</p>
+                <a href="{% url 'productos:crear_categoria' %}" class="btn btn-success w-100">
+                    <i class="bi bi-plus-circle"></i> Nueva Categoría
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="action-card">
+                <div class="action-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                    <i class="bi bi-plus-lg"></i>
+                </div>
+                <h5 class="fw-bold mb-3">Nueva Etiqueta</h5>
+                <p class="text-muted mb-4">Agrega etiquetas personalizadas para facilitar la búsqueda y clasificación avanzada.</p>
+                <a href="{% url 'productos:crear_etiqueta' %}" class="btn btn-info w-100">
+                    <i class="bi bi-plus-circle"></i> Nueva Etiqueta
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Características del Sistema -->
+    <div class="row">
+        <div class="col-12 mb-4">
+            <h2 class="section-title">
+                <i class="bi bi-stars"></i> Características Premium
+            </h2>
+            <p class="text-muted">Tecnología de vanguardia para tu negocio</p>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100 text-center" style="border: 2px solid #e2e8f0;">
+                <div class="card-body">
+                    <div class="mb-3" style="font-size: 3rem; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Seguridad Total</h5>
+                    <p class="text-muted small">Protección CSRF y middleware de seguridad completo</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100 text-center" style="border: 2px solid #e2e8f0;">
+                <div class="card-body">
+                    <div class="mb-3" style="font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Relaciones Avanzadas</h5>
+                    <p class="text-muted small">Uno a Uno, Muchos a Uno y Muchos a Muchos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100 text-center" style="border: 2px solid #e2e8f0;">
+                <div class="card-body">
+                    <div class="mb-3" style="font-size: 3rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        <i class="bi bi-gear-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Panel Admin</h5>
+                    <p class="text-muted small">Django Admin personalizado y optimizado</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100 text-center" style="border: 2px solid #e2e8f0;">
+                <div class="card-body">
+                    <div class="mb-3" style="font-size: 3rem; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        <i class="bi bi-palette"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Diseño Moderno</h5>
+                    <p class="text-muted small">Interfaz elegante, responsive y profesional</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
